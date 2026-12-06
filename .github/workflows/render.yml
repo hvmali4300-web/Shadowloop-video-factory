@@ -19,7 +19,7 @@ jobs:
       - name: Extract ShadowLoop project
         run: |
           unzip -o shadowloop-video-factory-starter.zip -d .
-          ls -la
+          ls -la shadowloop-video-factory
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -31,17 +31,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg
 
-      - name: Install project dependencies
+      - name: Install dependencies
+        working-directory: shadowloop-video-factory
         run: npm install
 
       - name: Render ShadowLoop video
+        working-directory: shadowloop-video-factory
         run: npm run render
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
         with:
           name: shadowloop-short
-          path: out/shadowloop.mp4
+          path: shadowloop-video-factory/out/shadowloop.mp4
           if-no-files-found: error
           retention-days: 3
-          
