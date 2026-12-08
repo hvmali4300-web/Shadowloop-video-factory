@@ -1,4 +1,3 @@
-
 name: Render ShadowLoop Short
 
 on:
@@ -26,23 +25,25 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg and offline English TTS
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          sudo apt-get install -y ffmpeg espeak-ng
 
       - name: Install dependencies
         working-directory: shadowloop-video-factory
         run: npm install
 
-      - name: Render ShadowLoop video
+      - name: Render ShadowLoop video with narration
         working-directory: shadowloop-video-factory
         run: npm run render
 
-      - name: Upload rendered video
+      - name: Upload rendered video and subtitles
         uses: actions/upload-artifact@v4
         with:
           name: shadowloop-short
-          path: shadowloop-video-factory/out/shadowloop.mp4
+          path: |
+            shadowloop-video-factory/out/shadowloop.mp4
+            shadowloop-video-factory/out/shadowloop.srt
           if-no-files-found: error
           retention-days: 3
