@@ -34,6 +34,14 @@ jobs:
         working-directory: shadowloop-video-factory
         run: blender --background --python scripts/render-3d-scene.py
 
+      - name: Encode 3D frames as MP4
+        working-directory: shadowloop-video-factory
+        run: ffmpeg -y -framerate 15 -start_number 1 -i public/scenes/scene-03-3d-%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart public/scenes/scene-03-3d.mp4
+
+      - name: Confirm 3D clip exists
+        working-directory: shadowloop-video-factory
+        run: test -s public/scenes/scene-03-3d.mp4 && ls -lh public/scenes/scene-03-3d.mp4
+
       - name: Install dependencies
         working-directory: shadowloop-video-factory
         run: npm install
