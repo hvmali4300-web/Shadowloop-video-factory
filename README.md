@@ -4,12 +4,12 @@ ShadowLoop is a zero-cost prototype for producing vertical animated shorts with 
 
 ## Current prototype
 
-- Remotion animates original SVG scenes and assembles the short.
-- Blender creates one low-poly 3D mascot shot on the GitHub Actions CPU runner; FFmpeg encodes its PNG frames.
+- Remotion animates original SVG scenes with distinct orbit, rise, squash-and-stretch, drift, and sparkle motions.
+- Blender creates one low-poly 3D mascot shot with a camera arc on the GitHub Actions CPU runner; FFmpeg encodes its PNG frames.
 - eSpeak NG creates offline English narration, and FFmpeg mixes it into the video.
 - The workflow exports an MP4 and scene-timed SRT as the **shadowloop-short** artifact.
 
-[The latest successful render is run #12](https://github.com/hvmali4300-web/Shadowloop-video-factory/actions/runs/49145892699). Download its **shadowloop-short** artifact from the run page. Artifacts expire after the workflow retention period.
+[The latest successful render is run #13](https://github.com/hvmali4300-web/Shadowloop-video-factory/actions/runs/49146700732). Download its **shadowloop-short** artifact from the run page. Artifacts expire after the workflow retention period.
 
 ## Edit and render a story
 
@@ -21,4 +21,4 @@ Open **Actions → Render ShadowLoop Short → Run workflow** to render. The rep
 
 This is an early sample, not a complete story-to-animation system. It has one scripted 3D shot and simple 2D motion; it does not generate AI images, create full 3D character rigs, clone voices, or upload to YouTube. The voice is synthetic, and subtitles use scene-level timing. CPU rendering is suitable for this short sample; more detailed scenes may take longer.
 
-Next: improve reusable 2D and 3D animation templates, then map story beats into the existing story format.
+Next: map story beats into scenes automatically and create more reusable 3D shot templates.
