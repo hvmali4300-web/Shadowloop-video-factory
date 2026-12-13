@@ -1,29 +1,22 @@
 # ShadowLoop Video Factory
 
-ShadowLoop is being built to create short animated stories in **2D and 3D**, with English narration, captions, and a vertical MP4 export.
+ShadowLoop is a small, zero-cost prototype for producing vertical animated shorts with 2D and 3D scenes, English narration, captions, and an MP4 export.
 
-## Current working version
+## Current prototype
 
-The current prototype adds an original, frame-animated 2D SVG character to the existing Remotion scenes. Remotion renders the video; eSpeak NG generates offline English narration; FFmpeg combines audio and video. Captions are also exported as an SRT file.
+- Remotion animates original SVG scenes and assembles the video.
+- One scene is rendered as an original low-poly 3D mascot by Blender on the GitHub Actions CPU runner. FFmpeg converts its PNG frames to MP4.
+- eSpeak NG generates offline English narration; FFmpeg mixes the narration into the final video.
+- The workflow exports an MP4 and scene-timed SRT subtitles as the **shadowloop-short** artifact.
 
-The GitHub Actions render succeeded in [run #6](https://github.com/hvmali4300-web/Shadowloop-video-factory/actions/runs/49137728652). Download the shadowloop-short artifact there for the MP4 and subtitles. The artifact expires according to GitHub's retention period.
+[The latest successful render is run #11](https://github.com/hvmali4300-web/Shadowloop-video-factory/actions/runs/49144411334). Download its **shadowloop-short** artifact from the run page. Artifacts expire after the workflow retention period.
 
-## Zero-cost approach
+## Run it
 
-- Use Remotion for 2D animation and final video assembly.
-- Add Blender for simple scripted 3D scenes in a later step. Its CPU render speed must be measured before using it for full videos.
-- Keep narration offline with eSpeak NG; no paid API or secret key is needed.
-- Render manually through GitHub Actions while the repository remains public.
+Open **Actions → Render ShadowLoop Short → Run workflow**. The repository is public; no paid API or secret key is needed. See the detailed setup guide in [shadowloop-video-factory-starter.zip](./shadowloop-video-factory-starter.zip).
 
-## Current limits
+## Limits and next work
 
-The 2D character is a prototype, not a full character rig or an automatic story-to-scene system. **3D scene generation is not implemented yet.** The project does not generate AI images, clone voices, or upload to YouTube. Narration quality is synthetic, and SRT timing is at the scene level.
+This is an early sample, not a complete story-to-animation system. It has one scripted 3D shot and simple 2D motion; it does not generate AI images, create full 3D character rigs, clone voices, or upload videos to YouTube. The voice is synthetic, and subtitle timing is scene-level. CPU rendering is suitable for this short sample; larger or more detailed 3D scenes may take much longer.
 
-See the detailed setup and editing guide inside [shadowloop-video-factory-starter.zip](https://github.com/hvmali4300-web/Shadowloop-video-factory/blob/main/shadowloop-video-factory-starter.zip).
-
-## Next steps
-
-1. Improve the 2D character and scene animation.
-2. Add a minimal Blender scene and measure CPU render time in Actions.
-3. Allow a story to mix 2D and 3D scenes through the shared narration and export pipeline.
-4. Add script-to-scene input and validation.
+Next: improve reusable 2D/3D animation templates, accept validated story input, and measure render time as scenes grow.
