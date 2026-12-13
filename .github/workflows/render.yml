@@ -25,10 +25,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install FFmpeg and offline English TTS
+      - name: Install Blender, FFmpeg, and offline English TTS
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg espeak-ng
+          sudo apt-get install -y blender ffmpeg espeak-ng
+
+      - name: Render sample 3D scene
+        working-directory: shadowloop-video-factory
+        run: blender --background --python scripts/render-3d-scene.py
 
       - name: Install dependencies
         working-directory: shadowloop-video-factory
