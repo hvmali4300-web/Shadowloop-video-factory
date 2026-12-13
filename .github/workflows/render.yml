@@ -2,6 +2,12 @@ name: Render ShadowLoop Short
 
 on:
   workflow_dispatch:
+    inputs:
+      ambient_music:
+        description: Add the original offline ambient music bed
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -48,6 +54,8 @@ jobs:
 
       - name: Render ShadowLoop video with narration
         working-directory: shadowloop-video-factory
+        env:
+          SHADOWLOOP_MUSIC: ${{ inputs.ambient_music }}
         run: npm run render
 
       - name: Upload rendered video and subtitles
