@@ -36,17 +36,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender ffmpeg espeak-ng
 
-      - name: Render sample 3D scene
+      - name: Render orbit 3D template
         working-directory: shadowloop-video-factory
+        env:
+          SHADOWLOOP_3D_VARIANT: orbit
         run: blender --background --python scripts/render-3d-scene.py
 
-      - name: Encode 3D frames as MP4
+      - name: Encode orbit template as MP4
         working-directory: shadowloop-video-factory
         run: ffmpeg -y -framerate 15 -start_number 1 -i public/scenes/scene-03-3d-%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart public/scenes/scene-03-3d.mp4
 
-      - name: Confirm 3D clip exists
+      - name: Render hop 3D template
         working-directory: shadowloop-video-factory
-        run: test -s public/scenes/scene-03-3d.mp4 && ls -lh public/scenes/scene-03-3d.mp4
+        env:
+          SHADOWLOOP_3D_VARIANT: hop
+        run: blender --background --python scripts/render-3d-scene.py
+
+      - name: Encode hop template as MP4
+        working-directory: shadowloop-video-factory
+        run: ffmpeg -y -framerate 15 -start_number 1 -i public/scenes/scene-03-3d-hop-%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart public/scenes/scene-03-3d-hop.mp4
+
+      - name: Confirm both 3D clips exist
+        working-directory: shadowloop-video-factory
+        run: test -s public/scenes/scene-03-3d.mp4 && test -s public/scenes/scene-03-3d-hop.mp4 && ls -lh public/scenes/scene-03-3d*.mp4
 
       - name: Install dependencies
         working-directory: shadowloop-video-factory
