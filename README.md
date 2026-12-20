@@ -15,12 +15,12 @@ Zero-cost prototype for producing vertical animated shorts with 2D and 3D scenes
 ## Change the story and render
 
 1. Download [the starter archive](./shadowloop-video-factory-starter.zip) and extract it.
-2. Edit `input/story-brief.txt` inside the `shadowloop-video-factory` folder. Put one short beat on each line. An optional first line beginning with `# ` sets the title; lines beginning with `//` are comments.
-3. To include a 3D mascot shot, prefix one beat with `[3D]` or `[3D:orbit]` for the orbit action, or `[3D:hop]` for the bounce. Only one 3D beat is supported.
-4. Recreate the ZIP with the top-level `shadowloop-video-factory/` folder included. Upload it to the repository root and commit the replacement of `shadowloop-video-factory-starter.zip`.
+2. Edit input/story-brief.txt inside the shadowloop-video-factory folder. Put one short beat on each line. An optional first line beginning with # sets the title; lines beginning with // are comments.
+3. To include a 3D mascot shot, prefix one beat with [3D] or [3D:orbit] for the orbit action, or [3D:hop] for the bounce. Only one 3D beat is supported.
+4. Recreate the ZIP with the top-level shadowloop-video-factory/ folder included. Upload it to the repository root and commit the replacement of shadowloop-video-factory-starter.zip.
 5. Open [Actions](https://github.com/hvmali4300-web/Shadowloop-video-factory/actions/workflows/render.yml), choose **Render ShadowLoop Short → Run workflow**, and leave **ambient_music** checked for background music. Uncheck it for narration only. Download **shadowloop-short** from the successful run.
 
-The planner accepts 1–10 beats and up to 42 words per beat. It assigns motion using simple keywords and estimates scene durations at 4–15 seconds, so timings are approximate. Run `npm run plan-story` to generate scenes and `npm run validate-story` to check them.
+The planner accepts 1–10 beats and up to 42 words per beat. It assigns motion using simple keywords, cycles through five scene compositions (center, left, close, right, and wide), and estimates scene durations at 4–15 seconds, so timings are approximate. Override a beat's framing by adding [view:center], [view:left], [view:close], [view:right], or [view:wide] to its text. Composition variety helps the scenes feel less repetitive, but it does not replace original scripts and artwork or guarantee YouTube monetization; see [YouTube's channel monetization policies](https://support.google.com/youtube/answer/1311392). Run npm run plan-story to generate scenes and npm run validate-story to check them.
 
 ## Technical notes
 
